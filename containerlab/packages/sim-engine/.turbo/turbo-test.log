@@ -1,0 +1,59 @@
+
+> @containerlab/sim-engine@1.0.0 test D:\Downloads\containerlab-full-project\containerlab\packages\sim-engine
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mD:/Downloads/containerlab-full-project/containerlab/packages/sim-engine[39m
+
+ [31m❯[39m tests/engine.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[90m 23[2mms[22m[39m
+[31m   [31m×[31m ContainerLab SimulationEngine[2m > [22mapplies Kubernetes manifest, transitions pods to Running, and self-heals deleted pods[90m 13[2mms[22m[31m[39m
+[31m     → expected [ { uid: 'pod-000000000000', …(15) } ] to have a length of 2 but got 1[39m
+[31m   [31m×[31m ContainerLab SimulationEngine[2m > [22msupports chaos injection and lesson validation evaluator[90m 3[2mms[22m[31m[39m
+[31m     → expected false to be true // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/engine.test.ts[2m > [22mContainerLab SimulationEngine[2m > [22mapplies Kubernetes manifest, transitions pods to Running, and self-heals deleted pods
+[31m[1mAssertionError[22m: expected [ { uid: 'pod-000000000000', …(15) } ] to have a length of 2 but got 1[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/engine.test.ts:[2m45:18[22m[39m
+    [90m 43| [39m    state [33m=[39m engine[33m.[39m[34mtick[39m(state[33m,[39m [34m1500[39m)[33m;[39m
+    [90m 44| [39m    [35mconst[39m pods [33m=[39m [33mObject[39m[33m.[39m[34mvalues[39m(state[33m.[39mkubernetes[33m.[39mpods)[33m;[39m
+    [90m 45| [39m    [34mexpect[39m(pods)[33m.[39m[34mtoHaveLength[39m([34m2[39m)[33m;[39m
+    [90m   | [39m                 [31m^[39m
+    [90m 46| [39m    [34mexpect[39m(pods[33m.[39m[34mevery[39m((p) [33m=>[39m p[33m.[39mphase [33m===[39m [32m'Running'[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m 47| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/engine.test.ts[2m > [22mContainerLab SimulationEngine[2m > [22msupports chaos injection and lesson validation evaluator
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/engine.test.ts:[2m70:33[22m[39m
+    [90m 68| [39m      { type[33m:[39m [32m'K8S_SERVICE_EXISTS'[39m[33m,[39m name[33m:[39m [32m'nginx-service'[39m[33m,[39m nodePort[33m:[39m [34m3[39m…
+    [90m 69| [39m    ])[33m;[39m
+    [90m 70| [39m    [34mexpect[39m(checkHealthy[33m.[39mpassed)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   | [39m                                [31m^[39m
+    [90m 71| [39m
+    [90m 72| [39m    [90m// Inject bad image chaos[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 23:18:15
+[2m   Duration [22m 1.74s[2m (transform 413ms, setup 0ms, collect 367ms, tests 23ms, environment 0ms, prepare 727ms)[22m
+
+ ELIFECYCLE  Test failed. See above for more details.

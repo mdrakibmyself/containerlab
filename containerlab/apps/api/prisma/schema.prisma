@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String           @id @default(cuid())
+  email         String           @unique
+  passwordHash  String?
+  githubId      String?          @unique
+  displayName   String
+  preferredLang String           @default("en")
+  xp            Int              @default(0)
+  currentStreak Int              @default(0)
+  longestStreak Int              @default(0)
+  lastActiveAt  DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  progress      LessonProgress[]
+  scenarios     SavedScenario[]
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonSlug  String
+  track       String
+  completed   Boolean  @default(false)
+  hintsUsed   Int      @default(0)
+  xpEarned    Int      @default(0)
+  completedAt DateTime?
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonSlug])
+  @@index([userId])
+}
+
+model SavedScenario {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String?
+  authorId    String?
+  snapshot    Json
+  isPublic    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  author User? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+}
